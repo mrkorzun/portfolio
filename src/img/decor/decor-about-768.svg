@@ -1,0 +1,20 @@
+<svg width="344" height="260" viewBox="0 0 344 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#blur-about-768)">
+<rect x="44.439" y="130.612" width="9.57599" height="9.57599" rx="0.942497" fill="#00B068"/>
+<rect x="106.22" y="52.5693" width="14.364" height="14.364" rx="0.942497" fill="#00B068"/>
+<rect x="14.1694" y="13.6299" width="7.5871" height="7.5871" rx="0.942497" fill="#00B068"/>
+<rect x="162.58" y="181.554" width="4.788" height="4.788" rx="0.942497" fill="#00B068"/>
+<rect x="5.41943" y="166.38" width="4.788" height="4.788" rx="0.942497" fill="#00B068"/>
+<rect x="226.832" y="34.6357" width="4.788" height="4.788" rx="0.942497" fill="#00B068"/>
+<rect x="333.333" y="5.41895" width="4.788" height="4.788" rx="0.942497" fill="#00B068"/>
+<rect x="282.89" y="228.161" width="4.788" height="4.788" rx="0.942497" fill="#00B068"/>
+<path d="M210.271 83.8595C210.271 83.339 210.693 82.917 211.213 82.917H218.904C219.425 82.917 219.847 83.339 219.847 83.8595V91.5505C219.847 92.071 219.425 92.493 218.904 92.493H211.213C210.693 92.493 210.271 92.071 210.271 91.5505V83.8595Z" fill="#00B068"/>
+</g>
+<defs>
+<filter id="blur-about-768" x="0" y="0" width="346.839" height="264.747" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.70968"/>
+</filter>
+</defs>
+</svg>

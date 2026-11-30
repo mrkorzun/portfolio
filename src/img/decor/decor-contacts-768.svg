@@ -1,0 +1,21 @@
+<svg width="342" height="269" viewBox="0 0 342 269" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#blur-contacts-768)">
+<rect x="265.717" y="128.605" width="9.60767" height="9.60767" rx="0.945615" fill="#00B068"/>
+<rect x="182.041" y="4.72827" width="9.60767" height="9.60767" rx="0.945615" fill="#00B068"/>
+<rect x="194.259" y="234.514" width="14.4115" height="14.4115" rx="0.945615" fill="#00B068"/>
+<rect x="302.06" y="153.192" width="14.4115" height="14.4115" rx="0.945615" fill="#00B068"/>
+<rect x="199.138" y="73.7587" width="4.80384" height="4.80384" rx="0.945615" fill="#00B068"/>
+<rect x="332.47" y="92.9384" width="4.80384" height="4.80384" rx="0.945615" fill="#00B068"/>
+<rect x="111.583" y="230.112" width="4.80384" height="4.80384" rx="0.945615" fill="#00B068"/>
+<rect x="4.7279" y="259.427" width="4.80384" height="4.80384" rx="0.945615" fill="#00B068"/>
+<rect x="165.02" y="138.06" width="9.60767" height="9.60767" rx="0.945615" fill="#00B068"/>
+<rect x="131.054" y="52.0106" width="4.80384" height="4.80384" rx="0.945615" fill="#00B068"/>
+</g>
+<defs>
+<filter id="blur-contacts-768" x="-2.19633" y="-0.759323" width="345.456" height="269.718" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.36404"/>
+</filter>
+</defs>
+</svg>
