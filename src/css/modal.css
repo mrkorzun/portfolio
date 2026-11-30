@@ -10,7 +10,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  overflow-y: auto;
+  overflow-y: hidden;
   background-color: var(--white);
   background-image: url("../img/320/decor-bg@1x.png");
   background-image: image-set(
@@ -82,7 +82,7 @@
 }
 
 .modal-close:hover,
-.modal-close:focus-visible {
+.modal-close:focus {
   color: var(--accent-green);
 }
 
