@@ -6,11 +6,11 @@
   } 
 
   */
-
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 9999;
+  overflow-y: auto;
   background-color: var(--white);
   background-image: url("../img/320/decor-bg@1x.png");
   background-image: image-set(
@@ -27,6 +27,19 @@
   transition:
     opacity 250ms ease,
     visibility 250ms ease;
+
+  @media screen and (min-width: 768px) {
+    background-image: url("../img/768/decor-bg@1x.png");
+    background-image: image-set(
+      url("../img/768/decor-bg@1x.png") 1x,
+      url("../img/768/decor-bg@2x.png") 2x
+    );
+    background-size: 707px auto;
+    background-position: center top 112px;
+  }
+  @media screen and (min-width: 1280px) {
+    display: none;
+  }
 }
 
 .backdrop.is-open {
@@ -35,35 +48,142 @@
   pointer-events: auto;
 }
 
-@media screen and (min-width: 768px) {
-  .backdrop {
-    background-image: url("../img/768/decor-bg@1x.png");
-    background-image: image-set(
-      url("../img/768/decor-bg@1x.png") 1x,
-      url("../img/768/decor-bg@2x.png") 2x
-    );
-    background-size: 707px auto;
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .backdrop {
-    background-image: url("../img/1280/decor-bg@1x.png");
-    background-image: image-set(
-      url("../img/1280/decor-bg@1x.png") 1x,
-      url("../img/1280/decor-bg@2x.png") 2x
-    );
-    background-size: 1221px auto;
-  }
-}
+/* на десктопе меню не нужно */
 
 .modal {
-  height: 100%;
-  padding: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
 }
 
+/* ----- Header ----- */
 .modal-header {
+  width: 100%;
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 64px;
+
+  @media screen and (min-width: 768px) {
+    height: 96px;
+  }
+}
+
+.modal-close {
+  display: flex;
+  padding: 0;
+  color: var(--black);
+  background: none;
+  border: none;
+  transition: color 250ms ease;
+}
+
+.modal-close:hover,
+.modal-close:focus-visible {
+  color: var(--accent-green);
+}
+
+.modal-close-icon {
+  fill: currentColor;
+}
+
+/* ----- Body: nav + switch + button ----- */
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 168px 20px 0; /* About me стоит на y=232 */
+  @media screen and (min-width: 768px) {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+.modal-nav-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.modal-nav-link {
+  font-weight: 300;
+  transition: color 250ms ease;
+}
+
+.modal-nav-link:hover,
+.modal-nav-link:focus-visible {
+  color: var(--accent-green);
+}
+
+/* переключатель в меню всегда виден и 80×40 */
+.modal .theme-switch {
+  --switch-w: 80px;
+  --switch-h: 40px;
+  --switch-gap: 4px;
+
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  margin-top: 24px;
+  cursor: pointer;
+}
+
+.btn-modal-order {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 28px;
+  padding: 12px 24px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--white);
+
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent-green);
+  transition: background-color 250ms ease;
+  @media screen and (min-width: 768px) {
+    display: none;
+  }
+}
+
+.btn-modal-order:hover,
+.btn-modal-order:focus-visible {
+  background-color: var(--hover-green);
+}
+
+/* ----- Social (только mobile) ----- */
+.modal-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: auto;
+  padding: 32px 20px;
+  background-color: var(--light-grey);
+  @media screen and (min-width: 768px) {
+    display: none;
+  }
+}
+
+.modal-social-link {
+  font-weight: 300;
+  transition: color 250ms ease;
+}
+
+.modal-social-link:hover,
+.modal-social-link:focus-visible {
+  color: var(--accent-green);
 }

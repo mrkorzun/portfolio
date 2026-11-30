@@ -3,9 +3,10 @@
   --black: #292929;
   --white: #f0f0f0;
   --light-grey: #e4e5e6;
-  --light-accet: #bcdfd1;
-  --accet-green: #00b068;
+  --light-accent: #bcdfd1;
+  --accent-green: #00b068;
   --hover-green: #009156;
+  --error: #e74a3b;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -21,7 +22,7 @@ body {
   margin: 0;
 
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 24px;
   letter-spacing: 0.5px;
 
@@ -32,6 +33,53 @@ body {
 h1,
 h2 {
   font-family: "Impact", sans-serif;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 64px;
+  line-height: 80px;
+
+  @media screen and (min-width: 768px) {
+    font-size: 136px;
+    line-height: 156px;
+  }
+}
+
+h2 {
+  font-size: 52px;
+  line-height: 64px;
+
+  @media screen and (min-width: 768px) {
+    font-size: 108px;
+    line-height: 124px;
+  }
+}
+
+h3 {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  @media screen and (min-width: 768px) {
+    font-size: 36px;
+    line-height: 48px;
+  }
+}
+
+.caption {
+  font-size: 18px;
+  line-height: 28px;
+  text-transform: uppercase;
+
+  @media screen and (min-width: 768px) {
+    font-size: 20px;
+    line-height: 32px;
+  }
 }
 
 .visually-hidden {

@@ -58,24 +58,89 @@
 
     <main></main>
 
-    <!-- MOBILE MENU (следующий шаг) -->
-    <div class="backdrop" id="mobile-menu">
-      <div class="modal">
-        <div class="modal-header">
+    <!-- MOBILE MENU -->
+    <div class="backdrop" id="mobile-menu" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="container modal-header">
           <a class="logo" href="./">
             romario <span class="logo-accent">korzun</span>
           </a>
+          <button class="modal-close" type="button" aria-label="Close menu">
+            <svg
+              class="modal-close-icon"
+              width="32"
+              height="32"
+              aria-hidden="true"
+            >
+              <use href="./src/img/icons.svg#icon-close-32"></use>
+            </svg>
+          </button>
         </div>
-        <nav class="modal-nav">
-          <ul class="modal-nav-list">
-            <li><a href="#about" class="modal-nav-link">About me</a></li>
-            <li><a href="#projects" class="modal-nav-link">Projects</a></li>
-            <li><a href="#contacts" class="modal-nav-link">Contacts</a></li>
-          </ul>
-        </nav>
-        <button class="btn-modal-order" type="button">order the project</button>
+
+        <div class="modal-body">
+          <nav>
+            <ul class="modal-nav-list">
+              <li><a href="#about" class="modal-nav-link">About me</a></li>
+              <li><a href="#projects" class="modal-nav-link">Projects</a></li>
+              <li><a href="#contacts" class="modal-nav-link">Contacts</a></li>
+            </ul>
+          </nav>
+
+          <label class="theme-switch">
+            <input
+              class="theme-switch-input visually-hidden"
+              type="checkbox"
+              aria-label="Toggle theme"
+            />
+            <span class="theme-switch-slider"></span>
+          </label>
+
+          <button class="btn-modal-order" type="button">
+            Order the project
+          </button>
+        </div>
+
+        <ul class="modal-social">
+          <li>
+            <a
+              class="modal-social-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Instagram</a
+            >
+          </li>
+          <li>
+            <a
+              class="modal-social-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Telegram</a
+            >
+          </li>
+          <li>
+            <a
+              class="modal-social-link"
+              href="https://www.linkedin.com/in/mrkorzun"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Linkedin</a
+            >
+          </li>
+          <li>
+            <a
+              class="modal-social-link"
+              href="https://github.com/mrkorzun"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+          </li>
+        </ul>
       </div>
     </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
