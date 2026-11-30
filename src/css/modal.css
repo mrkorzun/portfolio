@@ -6,6 +6,7 @@
   } 
 
   */
+
 .backdrop {
   position: fixed;
   inset: 0;
@@ -19,6 +20,19 @@
   background-repeat: no-repeat;
   background-size: 320px 704px;
   background-position: center top 80px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease;
+}
+
+.backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 @media screen and (min-width: 768px) {
@@ -52,28 +66,4 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.btn-order {
-  @media screen and (min-width: 768px) {
-    cursor: pointer;
-
-    width: 217px;
-    height: 48px;
-
-    font-size: 15px;
-    letter-spacing: 0.5px;
-
-    color: #f0f0f0;
-    text-transform: uppercase;
-
-    border: none;
-    border-radius: 8px;
-
-    background-color: #14c57c;
-  }
-}
-
-.btn-order:hover {
-  background-color: #009156;
 }

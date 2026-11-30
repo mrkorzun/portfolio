@@ -17,74 +17,65 @@
     <title>portfolio</title>
   </head>
   <body>
-    <main class="container">
-      <header>
-        <nav>
-          <a class="logo" href="#">
-            romario <span class="logo-green">korzun</span>
-          </a>
-          <div class="nav-side">
-            <nav class="nav-list">
-              <ul>
-                <li class="nav-link">About me</li>
-                <li class="nav-link">Projects</li>
-                <li class="nav-link">Contacts</li>
-              </ul>
-            </nav>
+    <header class="header">
+      <div class="container header-container">
+        <a class="logo" href="#" aria-label="Romario Korzun — home">
+          romario <span class="logo-accent">korzun</span>
+        </a>
 
-            <label class="switch">
-              <input type="checkbox" class="switch-input" />
-              <span class="switch-slider"></span>
-            </label>
-            <button class="btn-order" type="button">order the project</button>
-          </div>
-          <button
-            class="burger"
-            type="button"
-            aria-label="Открыть меню"
-            aria-expanded="false"
-          >
-            <span class="burger-line"></span>
-            <span class="burger-line"></span>
-            <span class="burger-line"></span>
-          </button>
+        <nav class="header-nav" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#about">About me</a></li>
+            <li><a class="nav-link" href="#projects">Projects</a></li>
+            <li><a class="nav-link" href="#contacts">Contacts</a></li>
+          </ul>
         </nav>
-      </header>
-      <!-- BACKDROP MODAL -->
-      <div class="backdrop">
-        <div class="modal">
-          <div class="modal-header">
-            <a class="logo" href="#">
-              romario <span class="logo-green">korzun</span>
-            </a>
-            <button
-              class="burger"
-              type="button"
-              aria-label="Открыть меню"
-              aria-expanded="false"
-            >
-              <span class="burger-line"></span>
-              <span class="burger-line"></span>
-              <span class="burger-line"></span>
-            </button>
-          </div>
-          <nav class="modal-nav">
-            <ul class="modal-nav-list">
-              <li><a href="#about" class="modal-nav-link">About me</a></li>
-              <li><a href="#projects" class="modal-nav-link">Projects</a></li>
-              <li><a href="#contacts" class="modal-nav-link">Contacts</a></li>
-            </ul>
-          </nav>
-          <label class="switch-modal">
-            <input type="checkbox" class="switch-modal-input" />
-            <span class="switch-modal-slider"></span>
-          </label>
-          <button class="btn-modal-order" type="button">
-            order the project
-          </button>
-        </div>
+
+        <label class="theme-switch">
+          <input
+            class="theme-switch-input visually-hidden"
+            type="checkbox"
+            aria-label="Dark theme"
+          />
+          <span class="theme-switch-slider"></span>
+        </label>
+
+        <button class="btn-order" type="button">Order the project</button>
+
+        <button
+          class="burger"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg class="burger-icon" width="32" height="32" aria-hidden="true">
+            <use href="./src/img/icons.svg#icon-burger"></use>
+          </svg>
+        </button>
       </div>
-    </main>
+    </header>
+
+    <main></main>
+
+    <!-- MOBILE MENU (следующий шаг) -->
+    <div class="backdrop" id="mobile-menu">
+      <div class="modal">
+        <div class="modal-header">
+          <a class="logo" href="./">
+            romario <span class="logo-accent">korzun</span>
+          </a>
+        </div>
+        <nav class="modal-nav">
+          <ul class="modal-nav-list">
+            <li><a href="#about" class="modal-nav-link">About me</a></li>
+            <li><a href="#projects" class="modal-nav-link">Projects</a></li>
+            <li><a href="#contacts" class="modal-nav-link">Contacts</a></li>
+          </ul>
+        </nav>
+        <button class="btn-modal-order" type="button">order the project</button>
+      </div>
+    </div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
