@@ -1,111 +1,66 @@
 import iziToast from "izitoast";
 import "izitoast/dist/css/iziToast.min.css";
-import { projects } from "./projects-data.js";
 import spriteUrl from "../img/icons.svg?url";
+import { projects } from "./projects-data.js";
 
 const STEP = 3;
 
-// Vite не трогает пути в строках JS, поэтому картинки собираем через glob:
-// так они попадут в сборку с правильными именами.
-const images = import.meta.glob("../img/{320,768,1280}/*@{1x,2x}.jpg", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const imageUrl = (size, slug, scale) =>
-  images[`../img/${size}/${slug}@${scale}x.jpg`];
-
-//-------------------------------------------------------- //
-
 const list = document.querySelector(".projects-list");
 const moreBtn = document.querySelector(".projects-more");
-let shown = 0;
 
-function createCard({ slug, title, stack, github, height }) {
-  const set = (size) =>
-    `${imageUrl(size, slug, 1)} 1x, ${imageUrl(size, slug, 2)} 2x`;
+const createCard = ({ title, stack, github, img }) => `
+  <li class="project-card">
+    <img
+      class="project-card-img"
+      src="${img.l}"
+      srcset="${img.s} 320w, ${img.s2} 640w, ${img.m} 704w, ${img.m2} 1408w, ${img.l} 1008w, ${img.l2} 2016w"
+      sizes="(min-width: 1280px) 1008px, (min-width: 768px) 704px, calc(100vw - 40px)"
+      alt="${title} preview"
+      loading="lazy"
+    />
+    <div class="project-card-info">
+      <p class="project-card-stack">${stack}</p>
+      <h3 class="project-card-title">
+        <a class="project-card-title-link" href="${github}" target="_blank" rel="noopener noreferrer">${title}</a>
+      </h3>
+      <a
+        class="project-card-link"
+        href="${github}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Visit ${title} on GitHub"
+      >
+        <svg width="24" height="24" aria-hidden="true">
+          <use href="${spriteUrl}#icon-arrow-up-right"></use>
+        </svg>
+        Visit
+      </a>
+    </div>
+  </li>`;
 
-  return `
-    <li class="project-card">
-      <picture>
-        <source media="(min-width: 1280px)" srcset="${set(1280)}" />
-        <source media="(min-width: 768px)" srcset="${set(768)}" />
-        <img
-          class="project-card-img"
-          src="${imageUrl(320, slug, 1)}"
-          srcset="${set(320)}"
-          alt="${title} preview"
-          width="320"
-          height="${height}"
-          loading="lazy"
-        />
-      </picture>
-      <div class="project-card-info">
-        <p class="project-card-stack">${stack}</p>
-       <h3 class="project-card-title">
-            <a
-                class="project-card-title-link"
-                href="${github}"
-                target="_blank"
-                rel="noopener noreferrer"
-            >${title}</a>
-        </h3>
-        <a
-          class="project-card-link"
-          href="${github}"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Visit ${title} on GitHub"
-        >
-          <svg width="24" height="24" aria-hidden="true">
-            <use href="${spriteUrl}#icon-arrow-up-right"></use>
-          </svg>
-          Visit
-        </a>
-      </div>
-    </li>`;
+let loadedCount = 0;
+
+function loadMoreProjects() {
+  const projectsToLoad = projects.slice(loadedCount, loadedCount + STEP);
+
+  list.insertAdjacentHTML("beforeend", projectsToLoad.map(createCard).join(""));
+  loadedCount += projectsToLoad.length;
+
+  moreBtn.hidden = loadedCount >= projects.length;
 }
 
-function showMore({ byClick }) {
-  const step = projects.slice(shown, shown + STEP);
-  const firstNewIndex = shown;
+loadMoreProjects();
 
-  list.insertAdjacentHTML("beforeend", step.map(createCard).join(""));
-  shown += step.length;
+moreBtn.addEventListener("click", () => {
+  loadMoreProjects();
 
-  if (byClick && step.length) {
-    const firstNew = list.children[firstNewIndex];
-    firstNew.querySelector("a").focus({ preventScroll: true });
-    firstNew.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (moreBtn.hidden) {
+    iziToast.info({
+      message: "All projects are loaded.",
+      position: "bottomCenter",
+      backgroundColor: "var(--accent-green)",
+      messageColor: "var(--on-accent)",
+      iconColor: "var(--on-accent)",
+    });
   }
-
-  if (shown >= projects.length) {
-    moreBtn.hidden = true;
-
-    if (byClick) {
-      iziToast.info({
-        title: "That's all",
-        message: "All projects are loaded.",
-        position: "bottomCenter",
-        timeout: 4000,
-        backgroundColor: "var(--accent-green)",
-        titleColor: "var(--on-accent)",
-        messageColor: "var(--on-accent)",
-        iconColor: "var(--on-accent)",
-        progressBarColor: "var(--on-accent)",
-        theme:
-          document.documentElement.dataset.theme === "dark" ? "dark" : "light",
-      });
-    }
-  }
-}
-
-if (list && moreBtn) {
-  if (projects.length === 0) {
-    moreBtn.hidden = true;
-    iziToast.warning({ message: "No projects yet.", position: "topRight" });
-  } else {
-    showMore({ byClick: false });
-    moreBtn.addEventListener("click", () => showMore({ byClick: true }));
-  }
-}
+});

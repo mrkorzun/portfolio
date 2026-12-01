@@ -1,0 +1,120 @@
+/* ===== BENEFITS ===== */
+.benefits {
+  margin-top: 80px;
+
+  @media screen and (min-width: 768px) {
+    margin-top: 124px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    margin-top: 164px;
+  }
+}
+
+.benefits-container {
+  position: relative;
+  isolation: isolate; /* декор уходит под текст, но не под фон страницы */
+  display: grid;
+  gap: 40px;
+
+  @media screen and (min-width: 768px) {
+    gap: 0;
+  }
+}
+
+.benefits-title-accent {
+  color: var(--accent-green);
+}
+
+/* ----- Список: сетка с именованными областями ----- */
+.benefits-list {
+  display: grid;
+  gap: 32px;
+  grid-template-areas:
+    "expertise"
+    "communication"
+    "art"
+    "urgent";
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      ". expertise"
+      "communication art"
+      "urgent .";
+  }
+
+  @media screen and (min-width: 1280px) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      ". . expertise"
+      "communication art urgent";
+    margin-top: -96px; /* Expertise начинается на 276: заголовок 372 − 96 */
+  }
+}
+
+.benefit-expertise {
+  grid-area: expertise;
+}
+
+.benefit-communication {
+  grid-area: communication;
+}
+
+.benefit-art {
+  grid-area: art;
+}
+
+.benefit-urgent {
+  grid-area: urgent;
+}
+
+/* ----- Card ----- */
+.benefit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: var(--light-accent);
+}
+
+.benefit-icon svg {
+  fill: var(--accent-green);
+}
+
+.benefit-title {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+
+  @media screen and (min-width: 768px) {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+/* ----- Decor (только desktop) ----- */
+.benefits-container::before {
+  content: "";
+  display: none;
+
+  @media screen and (min-width: 1280px) {
+    position: absolute;
+    top: -119px;
+    left: 685px;
+    z-index: -1;
+    display: block;
+    width: 536px;
+    height: 415px;
+    background: url("../img/decor/decor-faq-1280.svg") no-repeat center /
+      contain;
+    pointer-events: none;
+  }
+}
