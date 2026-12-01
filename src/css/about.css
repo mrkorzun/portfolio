@@ -1,0 +1,185 @@
+/* ===== ABOUT ME ===== */
+.about {
+  padding-top: 80px;
+
+  @media screen and (min-width: 768px) {
+    padding-top: 124px;
+  }
+  @media screen and (min-width: 1280px) {
+    padding-top: 164px;
+  }
+}
+
+.about-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 40px;
+  grid-template-areas:
+    "title"
+    "photo"
+    "bio"
+    "education"
+    "role";
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    grid-template-areas:
+      "title title"
+      "photo bio"
+      "education role";
+  }
+
+  @media screen and (min-width: 1280px) {
+    grid-template-columns: 208px 384px 136px 488px;
+    column-gap: 0;
+    grid-template-areas:
+      "title title title title"
+      ". photo . bio"
+      ". education . role";
+  }
+}
+
+.about-container::before {
+  content: "";
+  display: none;
+
+  @media screen and (min-width: 768px) {
+    position: absolute;
+    right: 28px;
+    bottom: 152px;
+    z-index: 0;
+    display: block;
+    width: 344px;
+    height: 260px;
+    background: url("../img/decor/decor-about-768.svg") no-repeat center /
+      contain;
+    pointer-events: none;
+  }
+
+  @media screen and (min-width: 1280px) {
+    top: 688px;
+    bottom: auto;
+    width: 393px;
+    height: 297px;
+    background-image: url("../img/decor/decor-about-1280.svg");
+  }
+}
+
+.about-title {
+  grid-area: title;
+}
+
+.about-title-accent {
+  color: var(--accent-green);
+}
+
+/* ----- Photo ----- */
+.about-photo {
+  grid-area: photo;
+  align-self: start;
+
+  @media screen and (min-width: 768px) {
+    margin-top: 368px;
+  }
+  @media screen and (min-width: 1280px) {
+    margin-top: 272px;
+  }
+}
+
+.about-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+/* ----- Text blocks ----- */
+.about-bio,
+.about-education,
+.about-role {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-bio {
+  grid-area: bio;
+}
+
+.about-education {
+  grid-area: education;
+
+  @media screen and (min-width: 768px) {
+    margin-top: 20px;
+  }
+  @media screen and (min-width: 1280px) {
+    margin-top: 40px;
+  }
+}
+
+.about-role {
+  grid-area: role;
+
+  @media screen and (min-width: 768px) {
+    margin-top: 20px;
+  }
+  @media screen and (min-width: 1280px) {
+    margin-top: 40px;
+  }
+}
+
+.about-bio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ----- Lists ----- */
+.about-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media screen and (min-width: 768px) {
+    gap: 16px;
+  }
+}
+
+.about-list li {
+  display: flex;
+  gap: 8px;
+}
+
+/* точка 4×4 в боксе 24 (education) или 16 (role) */
+.about-list li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 4px;
+  margin: 10px;
+  border-radius: 1px;
+  background-color: var(--accent-green);
+}
+
+.about-role .about-list li::before {
+  margin-inline: 6px;
+}
+
+/* ----- Decor (mobile: нет) ----- */
+.about-decor {
+  display: none;
+
+  @media screen and (min-width: 768px) {
+    position: absolute;
+    right: 28px;
+    bottom: 152px;
+    z-index: -1;
+    display: block;
+    pointer-events: none;
+  }
+  @media screen and (min-width: 1280px) {
+    top: 688px;
+    bottom: auto;
+  }
+}
