@@ -22,7 +22,7 @@ burger.addEventListener("click", openMenu);
 closeBtn.addEventListener("click", closeMenu);
 
 // клик по пункту меню — закрыть
-backdrop.querySelectorAll(".modal-nav-link").forEach((link) => {
+backdrop.querySelectorAll(".modal-nav-link, .btn-modal-order").forEach((link) => {
   link.addEventListener("click", closeMenu);
 });
 

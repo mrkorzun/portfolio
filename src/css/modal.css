@@ -137,6 +137,8 @@
 }
 
 .btn-modal-order {
+  display: block;
+  text-align: center;
   width: 100%;
   max-width: 320px;
   margin-top: 28px;
