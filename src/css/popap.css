@@ -1,0 +1,76 @@
+.success-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: rgb(41 41 41 / 80%); /* светлая тема: #292929 */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease;
+}
+
+:root[data-theme="dark"] .success-backdrop {
+  background-color: rgb(30 32 35 / 80%); /* тёмная тема: #1e2023 */
+}
+
+.success-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.success-modal {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 320px;
+  padding: 48px 32px;
+  text-align: center;
+  background-color: var(--bg);
+  border-radius: 16px;
+
+  @media (min-width: 768px) {
+    max-width: 492px; /* 364 контент + 2 × 64 padding */
+    padding: 64px;
+  }
+}
+
+:root[data-theme="dark"] .success-modal {
+  background-color: var(--surface);
+}
+
+.success-title {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--accent-green);
+}
+
+.success-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text);
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  @media (min-width: 768px) {
+    top: 20px;
+    right: 20px;
+  }
+}
+
+.success-close svg {
+  fill: currentColor;
+}

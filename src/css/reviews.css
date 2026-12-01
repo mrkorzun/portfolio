@@ -1,0 +1,78 @@
+.reviews {
+  margin-top: 80px;
+  @media screen and (min-width: 768px) {
+    margin-top: 124px;
+  }
+  @media screen and (min-width: 1280px) {
+    margin-top: 164px;
+  }
+}
+.reviews-title {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.reviews-list .review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  height: auto;
+  padding: 32px;
+  background-color: var(--surface);
+  border-radius: 16px;
+}
+.review-text {
+  font-size: 16px;
+  line-height: 24px;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.review-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+.review-name {
+  font-weight: 600;
+}
+
+.reviews-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 24px;
+}
+.reviews-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--surface-hover);
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    opacity 250ms ease,
+    background-color 250ms ease;
+
+  &:hover:not(:disabled) {
+    background-color: var(--surface);
+  }
+  &:disabled {
+    opacity: 0.2;
+    cursor: default;
+  } /* неактивный вид */
+}
+.reviews-btn svg {
+  fill: currentColor;
+}
+.reviews-prev svg {
+  transform: scaleX(-1);
+}
+.reviews-empty {
+  text-align: center;
+}

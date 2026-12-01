@@ -500,6 +500,102 @@
           </ul>
         </div>
       </section>
+      <section class="reviews" id="reviews">
+        <div class="container">
+          <h2 class="reviews-title">Reviews</h2>
+
+          <div class="swiper reviews-swiper">
+            <ul class="swiper-wrapper reviews-list"></ul>
+          </div>
+          <p class="reviews-empty" hidden>Not found</p>
+
+          <div class="reviews-nav">
+            <button
+              class="reviews-btn reviews-prev"
+              type="button"
+              aria-label="Previous review"
+            >
+              <svg width="24" height="24" aria-hidden="true">
+                <use href="./src/img/icons.svg#icon-arrow-right"></use>
+              </svg>
+            </button>
+            <button
+              class="reviews-btn reviews-next"
+              type="button"
+              aria-label="Next review"
+            >
+              <svg width="24" height="24" aria-hidden="true">
+                <use href="./src/img/icons.svg#icon-arrow-right"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="contacts" id="contacts">
+        <div class="container contacts-container">
+          <h2 class="contacts-title">
+            Let’s <span class="contacts-title-accent">work together</span>
+          </h2>
+
+          <div class="contacts-info">
+            <p class="contacts-text">
+              Contact me to transform your ideas into exceptional solutions.
+            </p>
+            <ul class="contacts-list">
+              <li class="contacts-item">
+                <svg width="24" height="24" aria-hidden="true">
+                  <use href="./src/img/icons.svg#icon-phone"></use>
+                </svg>
+                +917 50 159 11 80
+              </li>
+              <li class="contacts-item">
+                <svg width="24" height="24" aria-hidden="true">
+                  <use href="./src/img/icons.svg#icon-mail"></use>
+                </svg>
+                <a href="mailto:mr.rkorzun@gmail.com">mr.rkorzun@gmail.com</a>
+              </li>
+              <li class="contacts-item">
+                <svg width="24" height="24" aria-hidden="true">
+                  <use href="./src/img/icons.svg#icon-location"></use>
+                </svg>
+                OAE, Dubai
+              </li>
+            </ul>
+          </div>
+
+          <form class="contacts-form" novalidate>
+            <input
+              class="contacts-input"
+              type="email"
+              name="email"
+              placeholder="Your email*"
+              required
+            />
+            <textarea
+              class="contacts-input contacts-textarea"
+              name="message"
+              placeholder="Message"
+            ></textarea>
+            <button class="contacts-btn" type="submit">Send message</button>
+          </form>
+        </div>
+      </section>
+      <div class="success-backdrop" id="success-modal" aria-hidden="true">
+        <div
+          class="success-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="success-title"
+        >
+          <button class="success-close" type="button" aria-label="Close">
+            <svg width="32" height="32" aria-hidden="true">
+              <use href="./src/img/icons.svg#icon-close"></use>
+            </svg>
+          </button>
+          <h3 class="success-title" id="success-title"></h3>
+          <p class="success-text"></p>
+        </div>
+      </div>
     </main>
 
     <!-- MOBILE MENU -->

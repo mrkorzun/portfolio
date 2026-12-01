@@ -1,0 +1,163 @@
+.contacts {
+  margin-top: 80px;
+}
+
+.contacts-container {
+  display: grid;
+  gap: 40px;
+}
+
+.contacts-title {
+  @media (min-width: 768px) {
+    max-width: 520px; /* «let's work / together» в две строки */
+  }
+}
+
+.contacts-title-accent {
+  color: var(--accent-green);
+}
+
+.contacts-text {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.contacts-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.contacts-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.contacts-item svg {
+  flex-shrink: 0;
+  fill: var(--accent-green); /* в спрайте контур уже нарисован заливкой */
+}
+
+/* ----- Form ----- */
+.contacts-form {
+  display: grid;
+  align-content: start; /* не растягивать строки по высоте левой колонки */
+  gap: 32px;
+}
+
+.contacts-input {
+  width: 100%;
+  height: 48px;
+  padding: 16px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  background-color: var(--surface);
+  border: none;
+  border-radius: 8px;
+}
+
+.contacts-input::placeholder {
+  color: var(--text);
+  opacity: 1;
+}
+
+.contacts-input:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 0;
+}
+
+.contacts-textarea {
+  height: 128px; /* 96 + padding 16×2 */
+  resize: none;
+}
+
+.contacts-btn {
+  white-space: nowrap;
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background-color: var(--accent-green);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.contacts-btn:hover,
+.contacts-btn:focus-visible {
+  background-color: var(--hover-green);
+}
+
+.contacts-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .contacts {
+    margin-top: 124px;
+  }
+
+  .contacts-container {
+    gap: 60px;
+  }
+
+  .contacts-text {
+    max-width: 488px;
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .contacts-list {
+    grid-auto-flow: column;
+    justify-content: start;
+  }
+
+  .contacts-btn {
+    width: 172px;
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .contacts {
+    margin-top: 164px;
+  }
+
+  .contacts-container {
+    grid-template-columns: 592px 592px;
+    justify-content: space-between;
+    row-gap: 80px;
+  }
+
+  .contacts-title {
+    grid-column: 1 / -1;
+  }
+
+  .contacts-list {
+    grid-auto-flow: row;
+    margin-top: 120px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .contacts-container {
+    grid-template-columns: 592px 592px;
+    justify-content: space-between;
+    row-gap: 80px;
+  }
+  .contacts-title {
+    grid-column: 1 / -1;
+  }
+  .contacts-list {
+    grid-auto-flow: row;
+    margin-top: 120px;
+  }
+}
