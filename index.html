@@ -56,7 +56,93 @@
       </div>
     </header>
 
-    <main></main>
+    <main>
+      <section class="hero">
+        <div class="container hero-container">
+          <h1 class="hero-title">
+            <span class="hero-title-line">Hello, I am</span>
+            <span class="hero-title-accent">Fullstack developer</span>
+          </h1>
+
+          <picture class="hero-photo">
+            <source
+              media="(min-width: 1280px)"
+              srcset="
+                ./src/img/1280/hero@1x.png 1x,
+                ./src/img/1280/hero@2x.png 2x
+              "
+            />
+            <source
+              media="(min-width: 768px)"
+              srcset="
+                ./src/img/768/hero@1x.png 1x,
+                ./src/img/768/hero@2x.png 2x
+              "
+            />
+            <img
+              src="./src/img/320/hero@1x.png"
+              srcset="
+                ./src/img/320/hero@1x.png 1x,
+                ./src/img/320/hero@2x.png 2x
+              "
+              alt="Romario Korzun"
+              width="276"
+              height="416"
+            />
+          </picture>
+
+          <ul class="hero-social">
+            <li>
+              <a
+                class="hero-social-link"
+                href="https://www.instagram.com/mrkorzun/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Instagram</a
+              >
+            </li>
+            <li>
+              <a
+                class="hero-social-link"
+                href="https://t.me/mrkorzun_ae"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Telegram</a
+              >
+            </li>
+            <li>
+              <a
+                class="hero-social-link"
+                href="https://www.linkedin.com/in/mrkorzun"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Linkedin</a
+              >
+            </li>
+            <li>
+              <a
+                class="hero-social-link"
+                href="https://github.com/mrkorzun"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-about">
+          <div class="container">
+            <p class="hero-text">
+              I work with people all over the world to create
+              <span class="hero-text-accent">impressive</span> and
+              <span class="hero-text-accent">functional websites</span> that
+              reflect each client’s unique personality.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- MOBILE MENU -->
     <div class="backdrop" id="mobile-menu" aria-hidden="true">
@@ -104,7 +190,7 @@
           <li>
             <a
               class="modal-social-link"
-              href="#"
+              href="https://www.instagram.com/mrkorzun/"
               target="_blank"
               rel="noopener noreferrer"
               >Instagram</a
@@ -113,7 +199,7 @@
           <li>
             <a
               class="modal-social-link"
-              href="#"
+              href="https://t.me/mrkorzun_ae"
               target="_blank"
               rel="noopener noreferrer"
               >Telegram</a

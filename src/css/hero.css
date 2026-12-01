@@ -1,1 +1,162 @@
+/* ===== HERO =====
+   mobile  (<768):   H1 + фото по центру, ниже блок с текстом
+   tablet  (768+):   фото справа, перекрывает «developer»
+   desktop (1280+):  фото справа, соцсети слева внизу
+*/
 
+.hero-container {
+  position: relative;
+  min-height: 736px; /* 800 в макете − 64 шапка */
+  padding-top: 80px;
+
+  @media screen and (min-width: 768px) {
+    min-height: 928px;
+    padding-top: 62px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    min-height: 804px;
+    padding-top: 192px;
+  }
+}
+
+.hero-container::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: -1;
+  width: 364px;
+  height: 704px;
+  background-image: url("../img/320/decor-bg@1x.png");
+  background-image: image-set(
+    url("../img/320/decor-bg@1x.png") 1x,
+    url("../img/320/decor-bg@2x.png") 2x
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+
+  @media screen and (min-width: 768px) {
+    top: 16px;
+    right: auto;
+    left: 32px;
+    width: 707px;
+    height: 978px;
+    background-image: url("../img/768/decor-bg@1x.png");
+    background-image: image-set(
+      url("../img/768/decor-bg@1x.png") 1x,
+      url("../img/768/decor-bg@2x.png") 2x
+    );
+  }
+
+  @media screen and (min-width: 1280px) {
+    width: 1221px;
+    height: 776px;
+    background-image: url("../img/1280/decor-bg@1x.png");
+    background-image: image-set(
+      url("../img/1280/decor-bg@1x.png") 1x,
+      url("../img/1280/decor-bg@2x.png") 2x
+    );
+  }
+}
+
+/* ----- Title ----- */
+.hero-title {
+  @media screen and (min-width: 1280px) {
+    max-width: 696px;
+  }
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-title-accent,
+.hero-text-accent {
+  color: var(--accent-green);
+}
+
+/* ----- Photo ----- */
+/* z-index выше заголовка: на планшете фото перекрывает «DEVELOPER» */
+.hero-photo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+
+  @media screen and (min-width: 768px) {
+    right: 32px;
+    left: auto;
+    transform: none;
+  }
+}
+
+.hero-photo img {
+  max-width: none;
+  width: 276px;
+  height: 416px;
+  object-fit: contain;
+  object-position: bottom;
+
+  @media screen and (min-width: 768px) {
+    width: 336px;
+    height: 508px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    width: 488px;
+    height: 788px;
+  }
+}
+
+/* ----- Social (только desktop) ----- */
+.hero-social {
+  display: none;
+
+  @media screen and (min-width: 1280px) {
+    position: absolute;
+    bottom: 40px;
+    left: 32px;
+    display: flex;
+    gap: 40px;
+  }
+}
+
+.hero-social-link {
+  font-weight: 300;
+  transition: color 250ms ease;
+}
+
+.hero-social-link:hover,
+.hero-social-link:focus-visible {
+  color: var(--accent-green);
+}
+
+/* ----- About block ----- */
+.hero-about {
+  background-color: var(--surface);
+}
+
+.hero-text {
+  padding: 32px 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  text-align: center;
+  text-transform: uppercase;
+
+  @media screen and (min-width: 768px) {
+    padding: 64px 0;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 48px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    max-width: 1008px;
+    margin: 0 auto;
+    padding: 120px 0;
+  }
+}
