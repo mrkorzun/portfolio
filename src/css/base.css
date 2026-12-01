@@ -1,18 +1,37 @@
 :root {
   --font-family: "Poppins", sans-serif;
-  --black: #292929;
-  --white: #f0f0f0;
-  --light-grey: #e4e5e6;
+
+  /* роли (светлая тема по умолчанию) */
+  --bg: #f0f0f0;
+  --text: #292929;
+  --surface: #e4e5e6;
+  --surface-hover: #bbbbbb;
+  --on-accent: #f0f0f0;
+
   --light-accent: #bcdfd1;
   --accent-green: #00b068;
   --hover-green: #009156;
   --error: #e74a3b;
+
+  color-scheme: light;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1e2023;
+  --text: #f0f0f0;
+  --surface: #2a2d32;
+  --surface-hover: #3b3f45;
+
+  --light-accent: #204136;
+  --accent-green: #14c57c;
+
+  color-scheme: dark;
 }
 
 body {
@@ -26,8 +45,11 @@ body {
   line-height: 24px;
   letter-spacing: 0.5px;
 
-  color: var(--black);
-  background-color: var(--white);
+  color: var(--text);
+  background-color: var(--bg);
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
 }
 
 h1,

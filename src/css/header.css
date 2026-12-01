@@ -1,6 +1,6 @@
 /* ===== HEADER =====
    mobile  (<768):  logo + burger
-   tablet  (768+):  logo + nav + switch
+   tablet  (768+):  logo + button + burger
    desktop (1280+): logo + nav + switch + button
 */
 
@@ -30,7 +30,7 @@
   letter-spacing: 1.5px;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--black);
+  color: var(--text);
 
   @media screen and (min-width: 768px) {
     margin-right: 0;
@@ -80,6 +80,13 @@
     --switch-w: 48px;
     --switch-h: 24px;
     --switch-gap: 2px;
+
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: var(--switch-w);
+    height: var(--switch-h);
+    cursor: pointer;
   }
 }
 
@@ -87,7 +94,7 @@
   position: absolute;
   inset: 0;
   border-radius: calc(var(--switch-h) / 2);
-  background-color: var(--light-grey);
+  background-color: var(--surface);
   transition: background-color 250ms ease;
 }
 
@@ -127,7 +134,7 @@
     line-height: 24px;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: var(--white);
+    color: var(--on-accent);
 
     border: none;
     border-radius: 8px;
@@ -147,7 +154,7 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  color: var(--black);
+  color: var(--text);
   background: none;
   border: none;
   transition: color 250ms ease;
