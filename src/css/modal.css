@@ -13,10 +13,6 @@
   overflow-y: hidden;
   background-color: var(--bg);
   background-image: url("../img/320/decor-bg@1x.png");
-  background-image: image-set(
-    url("../img/320/decor-bg@1x.png") 1x,
-    url("../img/320/decor-bg@2x.png") 2x
-  );
   background-repeat: no-repeat;
   background-size: 320px 704px;
   background-position: center top 80px;
@@ -28,15 +24,20 @@
     opacity 250ms ease,
     visibility 250ms ease;
 
+  @media (min-resolution: 2dppx) {
+    background-image: url("../img/320/decor-bg@2x.png");
+  }
+
   @media screen and (min-width: 768px) {
     background-image: url("../img/768/decor-bg@1x.png");
-    background-image: image-set(
-      url("../img/768/decor-bg@1x.png") 1x,
-      url("../img/768/decor-bg@2x.png") 2x
-    );
     background-size: 707px auto;
     background-position: center top 112px;
+
+    @media (min-resolution: 2dppx) {
+      background-image: url("../img/768/decor-bg@2x.png");
+    }
   }
+
   @media screen and (min-width: 1280px) {
     display: none;
   }
