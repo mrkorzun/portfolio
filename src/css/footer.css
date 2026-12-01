@@ -1,0 +1,72 @@
+.footer {
+  margin-top: 80px;
+  padding: 40px 0 24px;
+  border-top: 1px solid var(--surface);
+
+  @media (min-width: 768px) {
+    margin-top: 124px;
+  }
+  @media (min-width: 1280px) {
+    margin-top: 164px;
+  }
+}
+
+.footer-container {
+  display: grid;
+  gap: 40px;
+}
+
+.footer-top {
+  display: grid;
+  gap: 32px;
+
+  @media (min-width: 1280px) {
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.footer-logo {
+  margin-right: 0;
+}
+
+.footer-social {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+
+  @media (min-width: 768px) {
+    grid-auto-flow: column;
+    gap: 40px;
+  }
+}
+
+.footer-link {
+  display: block;
+  min-width: 88px;
+  text-align: center;
+  font-weight: 300;
+  transition: color 250ms ease;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--accent-green);
+}
+
+.footer-copy {
+  font-weight: 300;
+  text-align: center;
+
+  @media (min-width: 768px) {
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.footer-br {
+  @media (min-width: 768px) {
+    display: none; /* на мобильном перенос строки, дальше в одну строку */
+  }
+}

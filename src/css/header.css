@@ -4,6 +4,14 @@
    desktop (1280+): logo + nav + switch + button
 */
 
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg);
+  transition: background-color 250ms ease;
+}
+
 .header-container {
   display: flex;
   align-items: center;
