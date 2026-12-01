@@ -1,0 +1,161 @@
+/* ===== FAQ ===== */
+.faq {
+  margin-top: 80px;
+
+  @media screen and (min-width: 768px) {
+    margin-top: 124px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    margin-top: 164px;
+  }
+}
+
+.faq-container {
+  position: relative;
+  isolation: isolate; /* декор уходит под текст, но не под фон страницы */
+  display: grid;
+  gap: 40px;
+
+  @media screen and (min-width: 768px) {
+    gap: 60px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    grid-template-columns: 592px 592px;
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+
+.faq-title {
+  align-self: start;
+}
+
+.faq-title-accent {
+  color: var(--accent-green);
+}
+
+/* список начинается на 338: заходит в область заголовка */
+.faq-list {
+  @media screen and (min-width: 1280px) {
+    margin-top: 338px;
+  }
+}
+
+/* ----- Item ----- */
+/* Селекторы длиннее, чем у accordion.min.css, чтобы наши стили выигрывали */
+.faq-list .faq-item {
+  position: relative;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 16px;
+  /* закрытие: фон и линия появляются/исчезают после сворачивания панели */
+  transition: background-color 200ms ease 200ms;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background-color: var(--text);
+    transition: opacity 200ms ease 200ms;
+  }
+
+  &:has(+ .faq-item.is-active)::after {
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  &.is-active {
+    background-color: var(--light-accent);
+    /* открытие: плавно и без задержки */
+    transition: background-color 250ms ease;
+
+    &::after {
+      opacity: 0;
+      transition: opacity 250ms ease;
+    }
+  }
+
+  & > .faq-header > .faq-trigger {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 28px 24px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: 0.5px;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--text);
+    background: none;
+    border: none;
+    cursor: pointer;
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent-green);
+      outline-offset: -2px;
+      border-radius: 16px;
+    }
+
+    @media screen and (min-width: 768px) {
+      gap: 24px;
+      font-size: 20px;
+      line-height: 32px;
+    }
+  }
+
+  /* убираем плюс/минус из стилей библиотеки: у нас своя иконка */
+  & > .faq-header > .faq-trigger::after,
+  &.is-active > .faq-header > .faq-trigger::after {
+    content: none;
+  }
+
+  & > .faq-panel > .faq-text {
+    margin: 0;
+    padding: 0 24px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text);
+  }
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  margin-block: 2px;
+  fill: currentColor;
+  transition: transform 250ms ease;
+}
+
+.faq-item.is-active .faq-icon {
+  transform: rotate(180deg);
+}
+
+/* ----- Decor (только desktop) ----- */
+.faq-container::before {
+  content: "";
+  display: none;
+
+  @media screen and (min-width: 1280px) {
+    position: absolute;
+    top: 670px;
+    left: 27px;
+    z-index: -1;
+    display: block;
+    width: 536px;
+    height: 415px;
+    background: url("../img/decor/decor-faq-1280.svg") no-repeat center /
+      contain;
+    pointer-events: none;
+  }
+}
