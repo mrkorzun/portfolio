@@ -1,0 +1,167 @@
+/* ===== MY PROJECTS ===== */
+.projects {
+  margin-top: 80px;
+
+  @media screen and (min-width: 768px) {
+    margin-top: 124px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    margin-top: 164px;
+  }
+}
+
+.projects-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+
+  @media screen and (min-width: 768px) {
+    gap: 60px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    gap: 80px;
+  }
+}
+
+.projects-title {
+  text-align: center;
+}
+
+.projects-title-accent {
+  color: var(--accent-green);
+}
+
+/* ----- List ----- */
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+
+  @media screen and (min-width: 768px) {
+    gap: 60px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    gap: 80px;
+    max-width: 1008px;
+  }
+}
+
+/* ----- Card ----- */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media screen and (min-width: 768px) {
+    gap: 16px;
+  }
+}
+
+.project-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+
+  @media screen and (min-width: 768px) {
+    border-radius: 24px;
+  }
+}
+
+.project-card-info {
+  display: grid;
+  grid-template-areas:
+    "stack"
+    "title"
+    "link";
+  row-gap: 16px;
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "stack link"
+      "title link";
+    column-gap: 32px;
+    row-gap: 20px;
+  }
+
+  @media screen and (min-width: 1280px) {
+    column-gap: 120px;
+  }
+}
+
+.project-card-stack {
+  grid-area: stack;
+}
+
+.project-card-title {
+  grid-area: title;
+  font-size: 30px;
+}
+
+.project-card-title-link {
+  transition: color 250ms ease;
+}
+
+.project-card-title-link:hover,
+.project-card-title-link:focus-visible {
+  color: var(--accent-green);
+}
+
+.project-card-link {
+  grid-area: link;
+  justify-self: end;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--text);
+  border-radius: 8px;
+  background-color: var(--surface);
+  transition: background-color 250ms ease;
+}
+
+.project-card-link svg {
+  fill: var(--accent-green);
+}
+
+.project-card-link:hover,
+.project-card-link:focus-visible {
+  background-color: var(--surface-hover);
+}
+
+/* ----- Load more ----- */
+.projects-more {
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  text-transform: uppercase;
+  color: var(--text);
+  background: none;
+  border: none;
+  transition: color 250ms ease;
+
+  @media screen and (min-width: 768px) {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+.projects-more-text {
+  border-bottom: 1px solid var(--accent-green);
+}
+
+.projects-more:hover,
+.projects-more:focus-visible {
+  color: var(--accent-green);
+}
