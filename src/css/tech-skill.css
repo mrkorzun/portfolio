@@ -1,0 +1,108 @@
+/* ===== TECH SKILLS ===== */
+.tech-skills {
+  position: relative;
+  height: 244px;
+  margin-top: 80px;
+  overflow: hidden;
+
+  @media screen and (min-width: 768px) {
+    height: 280px;
+    margin-top: 124px;
+  }
+  @media screen and (min-width: 1280px) {
+    margin-top: 164px;
+  }
+}
+
+.tech-skills-band {
+  position: absolute;
+  right: 0;
+  left: 0;
+  overflow: hidden; /* трек уезжает за край ленты */
+  background-color: var(--light-accent);
+}
+
+.tech-skills-band-top {
+  top: 0;
+}
+
+/* нижняя шире экрана, чтобы после поворота не было просветов по краям */
+.tech-skills-band-bottom {
+  top: 116px;
+  right: -5%;
+  left: -5%;
+  background-color: var(--surface);
+  transform: rotate(2deg);
+
+  @media screen and (min-width: 768px) {
+    top: 126px;
+  }
+}
+
+/* ----- Track: два одинаковых списка, сдвиг на -50% даёт бесшовный цикл ----- */
+.tech-skills-track {
+  display: flex;
+  width: max-content;
+  animation: tech-skills-scroll 40s linear infinite;
+}
+
+.tech-skills-band-bottom .tech-skills-track {
+  animation-direction: reverse;
+}
+
+@keyframes tech-skills-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tech-skills-list {
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  padding-block: 32px;
+  padding-right: 16px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text);
+
+  @media screen and (min-width: 768px) {
+    padding-block: 40px;
+    font-size: 36px;
+    line-height: 48px;
+  }
+}
+
+.tech-skills-band-bottom .tech-skills-list {
+  color: var(--accent-green);
+}
+
+.tech-skills-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tech-skills-list li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin: 8px;
+  border-radius: 2px;
+  background-color: var(--accent-green);
+}
+
+.tech-skills-band-bottom .tech-skills-list li::before {
+  background-color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-skills-track {
+    animation: none;
+  }
+}
