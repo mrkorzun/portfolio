@@ -132,8 +132,9 @@ npm run dev
 
 ## License
 
-Released under the [MIT License](LICENSE). See also the
-[Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md).
+The source code is released under the [MIT License](LICENSE). Photos, personal
+texts and project images are not covered by it. See also the
+[Security Policy](SECURITY.md).
 
 ---
 

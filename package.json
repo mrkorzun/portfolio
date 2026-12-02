@@ -2,6 +2,8 @@
   "name": "portfolio",
   "version": "0.0.0",
   "private": true,
+  "author": "Romario Korzun",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
